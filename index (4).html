@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#24112f"><title>SB Birthday Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:20px 14px 40px;font-family:system-ui,sans-serif;color:#fff7fb;background:radial-gradient(circle at 15% 10%,#63345f,transparent 35%),linear-gradient(145deg,#160d25,#481b39);min-height:100vh}
+header{text-align:center;max-width:850px;margin:auto}h1{font-size:clamp(29px,7vw,42px);margin:15px 0 5px}.muted{color:#e6cfe1;font-size:14px}.logo{display:inline-block;border:1px solid #ffffff44;border-radius:30px;padding:8px 15px;font-size:12px;font-weight:800;letter-spacing:1.5px}
+main{max-width:900px;margin:22px auto}.grid{display:grid;grid-template-columns:1fr;gap:16px}.panel{padding:18px;border:1px solid #ffffff35;border-radius:20px;background:#ffffff12;box-shadow:0 15px 40px #0003}h2{font-size:20px;margin:0 0 14px}
+label{display:block;font-size:13px;font-weight:700;color:#ffe1ef;margin:13px 0 6px}input,textarea,select{width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff44;background:#1b1028;color:white;font:inherit}textarea{min-height:105px;resize:vertical}button{padding:13px 16px;border:0;border-radius:13px;font-weight:800;font-size:14px;cursor:pointer}.primary{background:linear-gradient(100deg,#ff6d9f,#ffb36f);color:#32152c}.secondary{background:#ffffff18;border:1px solid #ffffff40;color:white}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.actions button{flex:1;min-width:125px}.note{font-size:12px;line-height:1.5;color:#e6cfe1}.preview{min-height:330px;text-align:center;padding:24px 17px;border-radius:17px;background:linear-gradient(160deg,#fff4e8,#ffe4ed);color:#422b35;position:relative;overflow:hidden}.preview h3{font: bold 28px Georgia,serif;color:#963f6b;margin:12px 0}.emoji{font-size:43px}.sub{font-size:13px;color:#9b6a7d}.message{font:17px/1.7 Georgia,serif;white-space:pre-wrap;margin:22px auto;max-width:500px}.sign{font-style:italic;text-align:right;color:#a45a78;margin-top:22px}.photo{display:none;max-width:200px;max-height:170px;object-fit:cover;border:5px solid white;border-radius:15px;margin:12px auto}.hidden{display:none!important}.link{word-break:break-all;background:#130b1f;padding:12px;border-radius:10px;font-size:12px;margin-top:10px}.viewer{display:none}.viewer .preview{padding:30px 20px}.viewer h3{font-size:clamp(30px,8vw,40px)}.viewer .message{font-size:19px}.confetti{position:fixed;top:-25px;font-size:22px;animation:fall 4s linear forwards;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}footer{text-align:center;color:#d6bad1;font-size:12px;margin-top:20px}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}.panel{padding:22px}}
+</style></head><body>
+<header><div class="logo">🎁 SB BIRTHDAY STUDIO</div><h1>Make Someone Feel Special ✨</h1><p class="muted">Create a birthday surprise with a personal message and a shareable link.</p></header>
+<main>
+<section id="creator" class="grid">
+<div class="panel"><h2>🎂 Create your surprise</h2>
+<label for="to">Birthday person's name</label><input id="to" maxlength="45" placeholder="e.g. Beauty">
+<label for="age">Turning age (optional)</label><input id="age" type="number" min="1" max="120" placeholder="e.g. 18">
+<label for="from">Your name</label><input id="from" maxlength="45" placeholder="e.g. Suraj">
+<label for="message">Birthday message</label><textarea id="message" maxlength="900">Happy Birthday! 🎂 I hope your day is full of happiness, laughter and beautiful memories. May you get everything you wish for. Stay happy and keep shining! ❤️</textarea>
+<label for="theme">Choose a theme</label><select id="theme"><option value="pink">Rose & Pink 🌸</option><option value="purple">Purple Dream 💜</option><option value="gold">Golden Glow ✨</option></select>
+<label for="photo">Add a photo (optional)</label><input id="photo" type="file" accept="image/*">
+<p class="note">In this starter version, an uploaded photo is shown in your preview only; it is not included in the share link yet. We can add shared photo storage in a later step. Upload photos only with permission.</p>
+<div class="actions"><button class="primary" id="make">Create share link ✨</button><button class="secondary" id="reset">Reset</button></div>
+<div id="result" class="hidden"><p class="note">Your link is ready. Copy it and share it. The name and message are saved inside the link.</p><div id="url" class="link"></div><div class="actions"><button class="primary" id="copy">Copy link</button><button class="secondary" id="open">Preview link</button></div></div>
+</div>
+<div class="panel"><h2>💌 Live preview</h2><div class="preview" id="preview"><div class="emoji">🎂</div><div class="sub">A little surprise made just for</div><h3 id="pTo">Someone Special</h3><div class="sub" id="pAge"></div><img id="pPhoto" class="photo" alt="Birthday photo preview"><div class="message" id="pMessage">Your birthday message will appear here...</div><div class="sign">With love,<br><span id="pFrom">Someone who cares</span> 💗</div></div><p class="note">Preview updates as you type.</p></div>
+</section>
+<section id="viewer" class="viewer panel"><div class="preview"><div class="emoji">🎉🎂🎈</div><div class="sub">A birthday surprise for</div><h3 id="vTo">Someone Special</h3><div class="sub" id="vAge"></div><div class="message" id="vMessage"></div><div class="sign">With love,<br><span id="vFrom"></span> 💗</div><button class="primary" id="celebrate">Open your surprise 🎁</button><p id="wish" class="hidden" style="font-size:22px;color:#9b3d69;font-weight:800">May your year sparkle with happiness! ✨💖</p></div><div class="actions"><button class="secondary" id="back">Create your own surprise</button></div></section>
+</main><footer>Made with 💗 by SB Birthday Studio · Free starter project</footer>
+<script>
+const $=id=>document.getElementById(id),ids=['to','age','from','message','theme'];
+function update(){pTo.textContent=to.value.trim()||'Someone Special';pAge.textContent=age.value?'Celebrating '+age.value+' wonderful years':'';pFrom.textContent=from.value.trim()||'Someone who cares';pMessage.textContent=message.value||'Your birthday message will appear here...';preview.style.background=theme.value==='purple'?'linear-gradient(160deg,#f4eaff,#eadcff)':theme.value==='gold'?'linear-gradient(160deg,#fff6d9,#ffe4ad)':'linear-gradient(160deg,#fff4e8,#ffe4ed)'}
+ids.forEach(id=>$(id).addEventListener('input',update));
+photo.addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{pPhoto.src=r.result;pPhoto.style.display='block'};r.readAsDataURL(f)});
+function pack(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unpack(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return JSON.parse(decodeURIComponent(escape(atob(s))))}
+function make(){const d={to:to.value.trim()||'Someone Special',age:age.value,from:from.value.trim()||'A friend',message:message.value,theme:theme.value};if(!message.value.trim()){alert('Please write a birthday message.');return}const u=location.href.split('#')[0]+'#surprise='+pack(d);url.textContent=u;result.classList.remove('hidden')}
+makeBtn= $('make');makeBtn.addEventListener('click',make);
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(url.textContent);$('copy').textContent='Copied ✓'}catch(e){alert('Long-press the link and choose Copy.')}});
+$('open').addEventListener('click',()=>location.href=url.textContent);
+$('reset').addEventListener('click',()=>{ids.forEach(id=>$(id).value=id==='message'?'':id==='theme'?'pink':'');photo.value='';pPhoto.style.display='none';result.classList.add('hidden');update()});
+$('back').addEventListener('click',()=>{location.hash='';location.reload()});
+$('celebrate').addEventListener('click',()=>{wish.classList.remove('hidden');for(let i=0;i<30;i++){let x=document.createElement('span');x.className='confetti';x.textContent=['💖','✨','🎉','🌸','🎈'][Math.floor(Math.random()*5)];x.style.left=Math.random()*100+'vw';x.style.animationDuration=(2.5+Math.random()*2)+'s';document.body.appendChild(x);setTimeout(()=>x.remove(),5000)}});
+function viewer(d){creator.classList.add('hidden');$('viewer').style.display='block';vTo.textContent=d.to||'Someone Special';vAge.textContent=d.age?'Celebrating '+d.age+' wonderful years':'';vMessage.textContent=d.message||'';vFrom.textContent=d.from||'A friend';$('viewer').querySelector('.preview').style.background=d.theme==='purple'?'linear-gradient(160deg,#f4eaff,#eadcff)':d.theme==='gold'?'linear-gradient(160deg,#fff6d9,#ffe4ad)':'linear-gradient(160deg,#fff4e8,#ffe4ed)'}
+update();if(location.hash.startsWith('#surprise=')){try{viewer(unpack(location.hash.slice(10)))}catch(e){alert('This surprise link is incomplete.')}}
+</script></body></html>
